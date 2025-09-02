@@ -1,0 +1,162 @@
+﻿@using TareqCo.Models
+@model IEnumerable<Project>
+@{
+    ViewData["Title"] = "قائمة المشاريع";
+}
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold" style="color: var(--primary-color);">
+            <i class="bi bi-stack me-2"></i>قائمة المشاريع
+        </h1>
+        <a asp-action="Create" class="btn btn-lg shadow-sm" style="background-color: var(--success-color); color: white;">
+            <i class="bi bi-plus-circle me-2"></i>إضافة مشروع جديد
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-lg mb-5" style="border-radius: 15px;">
+        <div class="card-header py-3" style="background-color: var(--secondary-color); color: white; border-radius: 15px 15px 0 0 !important;">
+            <form method="get" class="row g-3">
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <span class="input-group-text" style="background-color: var(--primary-color); color: white; border: none;">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" name="search" class="form-control shadow-none"
+                               placeholder="ابحث باسم المشروع..." value="@ViewBag.Search"
+                               style="border: 1px solid var(--primary-color); border-left: none;">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn w-100" style="background-color: var(--primary-color); color: white;">
+                        <i class="bi bi-funnel me-2"></i>تصفية
+                    </button>
+                </div>
+                <div class="col-md-2">
+                    <a href="@Url.Action("Index")" class="btn btn-outline-secondary w-100" style="border-color: var(--primary-color); color: var(--primary-color);">
+                        <i class="bi bi-arrow-counterclockwise me-2"></i>إعادة تعيين
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead style="background-color: var(--secondary-color); color: white;">
+                        <tr>
+                            <th class="ps-4" style="width: 80px;">الصورة</th>
+                            <th>الاسم</th>
+                            <th>الوصف</th>
+                            <th>الصنف</th>
+                            <th>تاريخ الإنشاء</th>
+                            <th class="text-end pe-4" style="width: 150px;">العمليات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="border-top">
+                                <td class="ps-4">
+                                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                                    {
+                                        <img src="@item.ImagePath" width="60" height="60"
+                                             class="rounded-3 object-fit-cover shadow-sm" />
+                                    }
+                                    else
+                                    {
+                                        <div class="rounded-3 d-flex align-items-center justify-content-center"
+                                             style="width: 60px; height: 60px; background-color: rgba(212, 179, 8, 0.1);">
+                                            <i class="bi bi-image" style="color: var(--accent-color); font-size: 1.5rem;"></i>
+                                        </div>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="fw-semibold" style="color: var(--primary-color);">@item.Name</span>
+                                </td>
+                                <td>
+                                    <p class="mb-0 text-truncate" style="max-width: 250px; color: var(--secondary-color);">@item.Description</p>
+                                </td>
+                                <td>
+                                    <span class="badge py-2 px-3 rounded-pill" style="background-color: rgba(212, 179, 8, 0.1); color: var(--accent-color);">
+                                        @item.Category
+                                    </span>
+                                </td>
+                                <td>
+                                    <span style="color: var(--secondary-color);">@item.CreatedAt.ToString("yyyy-MM-dd")</span>
+                                </td>
+                                <td class="pe-4">
+                                    <div class="d-flex justify-content-end">
+                                        <a asp-action="Edit" asp-route-id="@item.Id"
+                                           class="btn btn-sm me-2 shadow-none"
+                                           style="border: 1px solid var(--accent-color); color: var(--accent-color);"
+                                           data-bs-toggle="tooltip" title="تعديل">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.Id"
+                                           class="btn btn-sm me-2 shadow-none"
+                                           style="border: 1px solid var(--primary-color); color: var(--primary-color);"
+                                           data-bs-toggle="tooltip" title="التفاصيل">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id"
+                                           class="btn btn-sm shadow-none"
+                                           style="border: 1px solid #dc3545; color: #dc3545;"
+                                           data-bs-toggle="tooltip" title="حذف">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="card-footer text-center py-5" style="background-color: rgba(26, 26, 46, 0.03);">
+                <h5 style="color: var(--primary-color);">لا توجد مشاريع متاحة</h5>
+                <p class="mb-0" style="color: var(--secondary-color);">يمكنك إضافة مشروع جديد بالضغط على زر "إضافة مشروع جديد"</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .table-hover tbody tr:hover {
+            background-color: rgba(26, 26, 46, 0.03) !important;
+        }
+
+        .object-fit-cover {
+            object-fit: cover;
+        }
+
+        .shadow-none {
+            box-shadow: none !important;
+        }
+
+        .card {
+            overflow: hidden;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        // تفعيل أدوات التلميح (Tooltips)
+        document.addEventListener('DOMContentLoaded', function() {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        });
+    </script>
+}

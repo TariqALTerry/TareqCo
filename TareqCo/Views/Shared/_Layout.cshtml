@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - طارق كو</title>
+    <link href="~/assets/vendor/bootstrap/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="~/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/assets/css/dash.css" rel="stylesheet">
+    @RenderSection("Styles", required: false)
+
+</head>
+<body>
+    <!-- زر القائمة للجوال -->
+    <button class="menu-toggle d-md-none" onclick="toggleSidebar()">
+        <i class="bi bi-list text-white" style="font-size: 1.25rem;"></i>
+    </button>
+
+    <!-- الشريط الجانبي -->
+    <!-- التعديل هنا: إزالة class hidden -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="~/assets/img/logo.png" alt="طارق كو" class="logo-img">
+            <div>
+                <div class="logo-text">Tareq Co</div>
+                <small style="color: rgba(255,255,255,0.7);">لوحة التحكم</small>
+            </div>
+        </div>
+
+        <div class="nav-menu">
+            <a href="/HomeAdmin/Index" class="nav-item active">
+                <i class="bi bi-house-door"></i>
+                الرئيسية
+            </a>    
+            <a href="/Project/Index" class="nav-item">
+                <i class="bi bi-briefcase"></i>
+                المشاريع
+            </a>
+            <a href="/Order/Index" class="nav-item">
+                <i class="bi bi-file-text"></i>
+                الطلبات
+            </a>
+            <a href="/HomeAdmin/Soon" class="nav-item">
+                <i class="bi bi-graph-up"></i>
+                الإحصائيات
+            </a>
+            <a href="/HomeAdmin/Soon" class="nav-item">
+                <i class="bi bi-people"></i>
+                العملاء
+            </a>
+         
+            <a href="/HomeAdmin/Soon" class="nav-item">
+                <i class="bi bi-envelope"></i>
+                الرسائل
+                <span class="badge bg-danger ms-auto">5</span>
+            </a>
+            <a href="/HomeAdmin/Soon" class="nav-item">
+                <i class="bi bi-calendar"></i>
+                المواعيد
+            </a>
+     
+            <a href="/HomeAdmin/Soon" class="nav-item">
+                <i class="bi bi-gear"></i>
+                الإعدادات
+            </a>
+        </div>
+
+        <div class="mt-auto pt-3">
+            <form asp-area="" asp-controller="Home" asp-action="Logout" method="post" class="nav-item" style="display: inline;">
+                <button type="submit" class="btn btn-link p-0 m-0 text-start text-white" style="text-decoration: none;">
+                    <i class="bi bi-box-arrow-left"></i>
+                    تسجيل الخروج
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content p-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0 fw-bold">  </h1>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary position-relative">
+                    <i class="bi bi-bell"></i>
+                    <span class="badge bg-danger position-absolute top-0 start-0 translate-middle">3</span>
+                </button>
+                <button class="btn btn-outline-secondary">
+                    <i class="bi bi-gear"></i>
+                </button>
+            </div>
+        </div>
+    @RenderBody()
+
+    </div>
+
+
+    <script src="~/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <script>
+        function toggleSidebar() {
+             const sidebar = document.getElementById('sidebar');
+             sidebar.classList.toggle('show');
+           }
+
+           // إغلاق الشريط الجانبي عند النقر خارجها في الجوال
+           document.addEventListener('click', function(event) {
+             const sidebar = document.getElementById('sidebar');
+             const menuToggle = document.querySelector('.menu-toggle');
+             const isClickInsideSidebar = sidebar.contains(event.target);
+             const isClickOnMenuButton = event.target === menuToggle || menuToggle.contains(event.target);
+
+             if (!isClickInsideSidebar && !isClickOnMenuButton && window.innerWidth < 768) {
+               sidebar.classList.remove('show');
+             }
+           });
+
+                 window.addEventListener("DOMContentLoaded", () => {
+          const currentPath = window.location.pathname;
+
+          document.querySelectorAll(".nav-item").forEach(link => {
+            if (link.getAttribute("href") === currentPath) {
+              link.classList.add("active");
+            } else {
+              link.classList.remove("active");
+            }
+          });
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

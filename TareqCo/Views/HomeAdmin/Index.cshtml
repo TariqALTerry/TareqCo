@@ -1,0 +1,258 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+
+<!-- بطاقات الإحصائيات -->
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-lg-3">
+        <div class="card stat-card visitors">
+            <div class="stat-icon text-warning">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <h6 class="text-muted">عدد الزوار</h6>
+            <div class="stat-value">1,842</div>
+            <div class="d-flex align-items-center">
+                <span class="stat-change up">
+                    <i class="bi bi-arrow-up"></i> 12.5%
+                </span>
+                <small class="text-muted ms-2">عن الشهر الماضي</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card stat-card orders">
+            <div class="stat-icon text-success">
+                <i class="bi bi-cart-check"></i>
+            </div>
+            <h6 class="text-muted">الطلبات</h6>
+            <div class="stat-value">428</div>
+            <div class="d-flex align-items-center">
+                <span class="stat-change up">
+                    <i class="bi bi-arrow-up"></i> 8.3%
+                </span>
+                <small class="text-muted ms-2">8 طلبات جديدة</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card stat-card messages">
+            <div class="stat-icon text-secondary">
+                <i class="bi bi-envelope"></i>
+            </div>
+            <h6 class="text-muted">الرسائل</h6>
+            <div class="stat-value">24</div>
+            <div class="d-flex align-items-center">
+                <span class="stat-change down">
+                    <i class="bi bi-arrow-down"></i> 2.1%
+                </span>
+                <small class="text-muted ms-2">5 غير مقروءة</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+        <div class="card stat-card revenue">
+            <div class="stat-icon text-primary">
+                <i class="bi bi-currency-dollar"></i>
+            </div>
+            <h6 class="text-muted">الإيرادات</h6>
+            <div class="stat-value">$12,490</div>
+            <div class="d-flex align-items-center">
+                <span class="stat-change up">
+                    <i class="bi bi-arrow-up"></i> 15.7%
+                </span>
+                <small class="text-muted ms-2">عن الشهر الماضي</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- الصف الثاني: المخططات والاقتباس -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <div class="chart-container">
+            <div class="chart-header">
+                <h5 class="fw-bold mb-0">إحصائيات الطلبات</h5>
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-secondary active">الشهرية</button>
+                    <button class="btn btn-sm btn-outline-secondary">السنوية</button>
+                </div>
+            </div>
+            <div style="height: 300px; background-color: #f8f9fa; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                <div class="text-center text-muted p-4">
+                    <i class="bi bi-bar-chart" style="font-size: 2rem;"></i>
+                    <p class="mt-2">مخطط إحصائيات الطلبات</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card quote-card h-100">
+            <p class="quote-text">
+                "الابتكار هو ما يميز بين القائد والتابع. في <span class="fw-bold text-warning">صبارة تك</span>، نحن لا نتبع المسار، بل نصنعه."
+            </p>
+            <div class="quote-author">
+                <div class="author-avatar">م</div>
+                <div>
+                    <div class="fw-bold">طارق التري</div>
+                    <small class="text-muted">المدير التنفيذي</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- الصف الثالث: المشاريع والرسائل -->
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-white border-0">
+                <h5 class="fw-bold mb-0">المشاريع الحديثة</h5>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="project-card">
+                            <div class="project-header" style="background-image: url('https://via.placeholder.com/400x300');">
+                                <div class="project-title">موقع شركة النخيل</div>
+                            </div>
+                            <div class="project-body">
+                                <div class="d-flex justify-content-between">
+                                    <span class="badge bg-success">قيد التنفيذ</span>
+                                    <span class="text-muted">25 يوم متبقي</span>
+                                </div>
+                                <div class="project-progress mt-3">
+                                    <div class="progress-bar" style="width: 65%;"></div>
+                                </div>
+                                <div class="project-meta">
+                                    <span><i class="bi bi-people"></i> فريق 3</span>
+                                    <span><i class="bi bi-calendar"></i> 15 يونيو</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="project-card">
+                            <div class="project-header" style="background-image: url('https://via.placeholder.com/400x300/93C231/FFFFFF');">
+                                <div class="project-title">تطبيق المطاعم</div>
+                            </div>
+                            <div class="project-body">
+                                <div class="d-flex justify-content-between">
+                                    <span class="badge bg-primary">مكتمل</span>
+                                    <span class="text-muted">تم التسليم</span>
+                                </div>
+                                <div class="project-progress mt-3">
+                                    <div class="progress-bar" style="width: 100%;"></div>
+                                </div>
+                                <div class="project-meta">
+                                    <span><i class="bi bi-people"></i> فريق 5</span>
+                                    <span><i class="bi bi-calendar"></i> 2 مايو</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-white border-0 d-flex justify-content-between align-items-center">
+                <h5 class="fw-bold mb-0">آخر الرسائل</h5>
+                <a href="#" class="btn btn-sm btn-outline-primary">عرض الكل</a>
+            </div>
+            <div class="card-body">
+                <div class="activity-list">
+                    <div class="message-item">
+                        <div class="message-avatar">س</div>
+                        <div class="message-content">
+                            <div class="message-sender">سالم الجهني</div>
+                            <div class="message-preview">مرحباً، أريد الاستفسار عن حالة طلبي الأخير الذي قدمته الأسبوع الماضي...</div>
+                        </div>
+                        <div class="message-time">منذ ساعة</div>
+                    </div>
+
+                    <div class="message-item">
+                        <div class="message-avatar">ن</div>
+                        <div class="message-content">
+                            <div class="message-sender">نورة السعد</div>
+                            <div class="message-preview">شكراً لكم على العمل الرائع، أود طلب بعض التعديلات الإضافية على التصميم...</div>
+                        </div>
+                        <div class="message-time">منذ 3 ساعات</div>
+                    </div>
+
+                    <div class="message-item">
+                        <div class="message-avatar">أ</div>
+                        <div class="message-content">
+                            <div class="message-sender">أحمد محمد</div>
+                            <div class="message-preview">هل يمكننا تحديد موعد اجتماع الأسبوع القادم لمناقشة المرحلة القادمة من المشروع؟</div>
+                        </div>
+                        <div class="message-time">منذ يوم</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- آخر الأنشطة -->
+<div class="card mt-4">
+    <div class="card-header bg-white border-0">
+        <h5 class="fw-bold mb-0">آخر الأنشطة</h5>
+    </div>
+    <div class="card-body">
+        <div class="activity-list">
+            <div class="activity-item">
+                <div class="activity-icon project">
+                    <i class="bi bi-folder"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="fw-bold">تم إنشاء مشروع جديد</div>
+                    <small class="text-muted">مشروع موقع شركة التقنية المتقدمة</small>
+                </div>
+                <div class="activity-time">منذ ساعتين</div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon message">
+                    <i class="bi bi-chat"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="fw-bold">تم الرد على استفسار عميل</div>
+                    <small class="text-muted">العميل: عبدالله الرشيد</small>
+                </div>
+                <div class="activity-time">اليوم</div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon update">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="fw-bold">تم تحديث النظام</div>
+                    <small class="text-muted">الإصدار 2.5.1</small>
+                </div>
+                <div class="activity-time">قبل يومين</div>
+            </div>
+
+            <div class="activity-item">
+                <div class="activity-icon payment">
+                    <i class="bi bi-credit-card"></i>
+                </div>
+                <div class="activity-content">
+                    <div class="fw-bold">تم استلام دفعة جديدة</div>
+                    <small class="text-muted">من شركة النخيل التجارية</small>
+                </div>
+                <div class="activity-time">قبل 3 أيام</div>
+            </div>
+        </div>
+    </div>
+</div>

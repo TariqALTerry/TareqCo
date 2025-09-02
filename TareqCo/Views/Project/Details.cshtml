@@ -1,0 +1,108 @@
+﻿@using TareqCo.Models
+@model Project
+@{
+    ViewData["Title"] = "تفاصيل المشروع";
+}
+
+<div class="container-fluid px-4 py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="fw-bold" style="color: var(--primary-color);">
+                    <i class="bi bi-folder2-open me-2"></i>تفاصيل المشروع
+                </h1>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn me-2" style="background-color: var(--accent-color); color: white;">
+                        <i class="bi bi-pencil-square me-2"></i>تعديل
+                    </a>
+                    <a asp-action="Index" class="btn" style="background-color: var(--secondary-color); color: white;">
+                        <i class="bi bi-arrow-right-circle me-2"></i>رجوع
+                    </a>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 15px;">
+                <div class="row g-0">
+                    @if (!string.IsNullOrEmpty(Model.ImagePath))
+                    {
+                        <div class="col-lg-5">
+                            <div class="h-100 d-flex align-items-center justify-content-center p-4" style="background-color: rgba(26, 26, 46, 0.03);">
+                                <img src="@Model.ImagePath" class="img-fluid rounded-3 shadow" alt="صورة المشروع" style="max-height: 400px; object-fit: contain;">
+                            </div>
+                        </div>
+                    }
+                    <div class="@(!string.IsNullOrEmpty(Model.ImagePath) ? "col-lg-7" : "col-12")">
+                        <div class="card-body p-5">
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="icon-box me-3" style="background-color: rgba(212, 179, 8, 0.1); color: var(--accent-color);">
+                                    <i class="bi bi-card-heading fs-4"></i>
+                                </div>
+                                <h2 class="card-title mb-0" style="color: var(--primary-color);">@Model.Name</h2>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="icon-box me-3" style="background-color: rgba(26, 26, 46, 0.1); color: var(--secondary-color);">
+                                        <i class="bi bi-text-paragraph fs-4"></i>
+                                    </div>
+                                    <h5 class="mb-0" style="color: var(--primary-color);">الوصف</h5>
+                                </div>
+                                <p class="card-text ps-5" style="color: var(--secondary-color); line-height: 1.8;">@Model.Description</p>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box me-3" style="background-color: rgba(147, 194, 49, 0.1); color: var(--success-color);">
+                                            <i class="bi bi-tag fs-4"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-1" style="color: var(--primary-color);">الصنف</h6>
+                                            <p class="mb-0" style="color: var(--secondary-color);">@Model.Category</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box me-3" style="background-color: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                                            <i class="bi bi-calendar-date fs-4"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-1" style="color: var(--primary-color);">تاريخ الإنشاء</h6>
+                                            <p class="mb-0" style="color: var(--secondary-color);">@Model.CreatedAt.ToString("yyyy-MM-dd")</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            transition: transform 0.3s ease;
+        }
+
+            .card:hover {
+                transform: translateY(-5px);
+            }
+
+        .shadow-lg {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+        }
+    </style>
+}
